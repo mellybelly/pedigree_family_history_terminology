@@ -1,6 +1,6 @@
 # KIN to OBO Foundry: Proposed changes
 
-_Snapshot of the shared review doc, exported 2026-10-01. Comments and edits happen in the doc; this copy is versioned with the ontology._ The plan itself is in [kin-obo-plan.md](kin-obo-plan.md).
+_Snapshot of the shared review doc, exported 2026-12-02. Comments and edits happen in the doc; this copy is versioned with the ontology._ The plan itself is in [kin-obo-plan.md](kin-obo-plan.md).
 
 Every change proposed in the plan, from file-wide settings down to each of KIN's 57 terms. Nothing has been applied yet; work happens on `claude/wizardly-wright-2nfcdk` after review.
 

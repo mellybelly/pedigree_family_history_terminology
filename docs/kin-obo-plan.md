@@ -1,14 +1,14 @@
 # KIN to OBO Foundry: Project Plan
 
-Oct 1, 2026 · Melissa Haendel
+Dec 2, 2026 · Melissa Haendel
 
-_Snapshot of the shared review doc, exported 2026-10-01. Comments and edits happen in the doc; this copy is versioned with the ontology._
+_Snapshot of the shared review doc, exported 2026-12-02. Comments and edits happen in the doc; this copy is versioned with the ontology._
 
 ## Summary
 
 We plan to bring KIN, the GA4GH family relations ontology, to an OBO Foundry submission as a pedigree ontology for any organism. KIN is small and well axiomatized (49 relations, 8 classes, every term defined). What it lacks is OBO packaging: an open license, OBO identifiers, release tooling, reuse of RO and PATO, and organism-neutral definitions.
 
-The work runs in four phases on the fork `mellybelly/pedigree_family_history_terminology`. The heaviest content changes are generalizing 37 human-specific definitions, moving six core kinship relations into RO, and aligning KIN's sex classes one to one with HL7 clinical codes, including unknown sex. A review of the axioms also found 8 logic errors to fix, among them one that forces unknown sex to be female or male.
+The work runs in four phases. It is prototyped in the fork `mellybelly/pedigree_family_history_terminology`. The heaviest content changes are generalizing 37 human-specific definitions, moving six core kinship relations into RO, and aligning KIN's sex classes one to one with HL7 clinical codes, including unknown sex. A review of the axioms also found 8 logic errors to fix, among them one that forces unknown sex to be female or male.
 
 **What we need from reviewers:**
 
@@ -32,7 +32,7 @@ These were settled at kickoff. Reviewers can still challenge any of them.
 | Relations | Reuse RO, and add KIN's general relations to RO | Requires an RO pull request (see the RO vs. KIN split) |
 | Sex | KIN sex classes match HL7 Sex Parameter for Clinical Use (SPCU) one to one, including unknown sex; female and male sit under PATO | Clinical data maps directly to KIN classes. The axioms still work for any organism. |
 | Human-only relations | Stay in KIN for now | Adoptive, step and legal relations are annotated as human-only |
-| Repository | Development in this fork | Point the README and the upstream GA4GH repo here |
+| Repository | Prototype in the fork mellybelly/pedigree\_family\_history\_terminology | Changes are proposed back to ga4gh/pedigree\_family\_history\_terminology by pull request. The GA4GH repo stays canonical. |
 | FHIR FamilyMember mapping | Deferred | The existing 119-row file stays as is |
 
 ## Open questions for reviewers
@@ -49,7 +49,7 @@ Also: does anyone else need to sign off on the CC BY 4.0 relicense besides GA4GH
 
 ## Current state
 
-KIN meets 1 of 18 OBO checks fully, 9 partly, and has 7 gaps; 1 applies only after registration. This was assessed at commit `71616ea`. The last release was 2021-08-05 and the last commit was in September 2024.
+KIN meets 1 of 18 OBO checks fully, 9 partly, and has 7 gaps; 1 applies only after registration. This was assessed at commit `71616ea`. Upstream main is still at this commit as of 2 Dec 2026. The last release was 2021-08-05 and the last commit was in September 2024.
 
 Key numbers:
 
@@ -138,7 +138,7 @@ Terms will be usable through three identifier forms; the ontology content moves 
 
 - Map the old 3-digit IDs to new 7-digit IDs one to one (KIN\_003 becomes KIN\_0000003), so the numbers stay recognizable.
 - Fix the inconsistent prefixes in the current file: the default prefix points to `fh.owl`, `ga4gh:` points to `rel.owl#`, and the version IRI sits under `/rel/`.
-- The `KIN` prefix appears unclaimed in the OBO registry as of 1 Oct 2026. Reserve it in Bioregistry early.
+- The `KIN` prefix is unclaimed in both the OBO registry and Bioregistry as of 2 Dec 2026. Reserve it in Bioregistry early.
 
 **License.**
 
@@ -169,7 +169,7 @@ Phases are shown at equal width, not to scale. No dates are set yet.
 
 **Phase 1: Re-platform.** Exit at Gate B, when a release builds in CI from the ODK repo.
 
-- [ ] Seed an ODK repo on `claude/wizardly-wright-2nfcdk`; keep the JUnit reasoner tests
+- [ ] Seed an ODK repo in the fork, on branch `claude/wizardly-wright-2nfcdk`; keep the JUnit reasoner tests
 - [ ] Mint OBO IRIs (KIN\_003 becomes KIN\_0000003), record GA4GH IRIs on each term, fix the prefixes and the version IRI
 - [ ] Add the CC BY 4.0 header, contact, description and `owl:versionInfo`; split the repo license
 - [ ] Register `KIN` in Bioregistry with both URI formats
@@ -227,6 +227,6 @@ Sources:
 - [KIN repository (fork)](https://github.com/mellybelly/pedigree_family_history_terminology), commit 71616ea
 - [OBO Foundry principles](https://obofoundry.org/principles/fp-000-summary.html) and [registry](https://github.com/OBOFoundry/OBOFoundry.github.io/blob/master/registry/ontologies.yml)
 - [Relation Ontology](http://purl.obolibrary.org/obo/ro.owl), release 2026-09-04
-- [PATO](http://purl.obolibrary.org/obo/pato.owl), release 2025-05-14
+- [PATO](http://purl.obolibrary.org/obo/pato.owl), release 2026-10-01
 - [HL7 Sex Parameter for Clinical Use](https://terminology.hl7.org/5.5.0/CodeSystem-sex-parameter-for-clinical-use.html) and [Gender Harmony terminology](https://build.fhir.org/ig/HL7/fhir-gender-harmony/terminology.html)
 - [ODK](https://github.com/INCATools/ontology-development-kit) and [ROBOT](https://robot.obolibrary.org/), the proposed build tools
